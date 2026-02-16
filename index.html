@@ -37,7 +37,7 @@
          <section class="container">
          <div class="row">
             <div id="header-sm">
-               <div class="col-md-3 logo"> <a href="index.html"><img src="images/mojoomla_logo.jpg" width="150" id="img-logo" alt="logo"></a> </div>
+               <div class="col-md-3 logo"> <a href="index.html"><img src="images/mojoomla_logo.png" width="150" id="img-logo" alt="logo"></a> </div>
                <div class="col-md-8 col-md-offset-1 desc">
                   <h4 class="slight">Garage Master App - Garage Management System</h4>
                   <h5 class="slight"><small>Documented by Mojoomla - at December 19 2023</small></h5>
@@ -45,7 +45,7 @@
             </div>
             <div class="col-md-4">
                <aside id="side-nav">
-                  <div class="logo"> <img src="images/mojoomla_logo.png" id="img-logo" alt="mojoomla" style="margin-bottom:20px;"> </div>
+                  <div class="logo"> <img src="images/mojoomla_logo.png" width="150" id="img-logo" alt="mojoomla" style="margin-bottom:20px;"> </div>
                   <ul id="top-menu">
                      <li><a href="#introduction">Introduction</a></li>
                      <li><a href="#setting-up-android-project">setting up flutter Project</a></li>
@@ -54,6 +54,7 @@
                      <li><a href="#changing-package-name">Changing Package name</a></li>
                      <li><a href="#change-base-url">Change Base URL</a></li>
                      <li><a href="#Android-Customization">Flutter Customization</a></li>
+                      <li><a href="#license_error_troubleshooting">License Validation Troubleshooting</a></li>
 					 <li><a href="#license_settings">License Registration Settings</a></li>
                      <li><a href="#sign-your-release-build">Create Release Build</a></li>
                      <li>
@@ -73,7 +74,7 @@
                   <div class="col-md-3 logo"> <a href="index.html"><img src="images/logo.jpg" width="230px" height="80px" id="img-logo" alt="logo"></a> </div>
                   <div class="col-md-8 col-md-offset-1 desc">
                      <h4 class="slight">Garage Master App - Garage Management System<sub><small></small></sub></h4>
-                     <h5 class="slight"><small> Documented by Mojoomla</a> - at December 19 2023</small></h5>
+                     <h5 class="slight"><small> Documented by Mojoomla</a> - at February 16 2026</small></h5>
                   </div>
                </div>
                <hr class="vertical-space2">
@@ -99,7 +100,7 @@
                      <li>Oracle® Java Development Kit (JDK) 8 and up.</li>
                   </ol>
                   <h5><strong>2. <u>Installing the latest version of Android Studio.</u></strong></h5>
-                  <code>Garage Master App is built with the latest Android studio <strong>Hedgehog | 2023.1.1</strong></br><strong> NOTE:</strong> There are several other tools to build and run android projects.</code>
+                  <code>Garage Master App is built with the latest Android studio <strong>Otter 2 Feature Drop | 2025.2.2</strong></br><strong> NOTE:</strong> There are several other tools to build and run android projects.</code>
                   <ol>
                      <li>	Go to the <a href = "http://developer.android.com/sdk/index.html" > Android Developer Page</a> </li>
                      <li> Download the Android Studio. This should contain the latest version of Android Studio </li>
@@ -179,13 +180,10 @@
                      <li>Update the package name in the pubspec.yaml file: Open the pubspec.yaml file located in the root directory of your project. Update the name field with the new package name.</li>
                      <li>Update the Android package name:</li>
                      <ul>
-                        <li>• Open the AndroidManifest.xml file located at android/app/src/main/AndroidManifest.xml.
-                        <li>
-                        <li>
-                           • Change the package attribute of the 
-                           <manifest>
-                           tag to the new package name.
-                        </li>
+                        <li>• Open the AndroidManifest.xml file located at android/app/src/main/AndroidManifest.xml.</li>
+                        <li>• Change the package attribute of the
+                            <manifest>
+                                tag to the new package name.<li>
                      </ul>
                      <li>Update the iOS bundle identifier:</li>
                      <ul>
@@ -253,10 +251,84 @@
                   <code>It can take a few minutes for the emulator to start. You may have to unlock the screen. When you do, My First App appears on the emulator screen.</code>
                   </br>    
                   <br>
+				  <section id="license_error_troubleshooting">
+                      <h3><strong>H) <u>License Validation Troubleshooting</u></strong></h3>
+                      <br>
+                      <p>If you have not registered your license key in the WordPress backend as shown in Section I, your project build will fail. Below is how the error appears in both Android and iOS environments.</p>
+                      <br>
+
+                      <ol style="list-style-type: none;">
+                          <li>
+                              <h4><strong>1.1) Android Studio / VS Code (Android Build)</strong></h4>
+                              <p>When you attempt to <b>Debug</b> or <b>Build APK</b>, the process will terminate. You can see the error in the <b>"Run"</b> or <b>"Terminal"</b> tab at the bottom of Android Studio.</p>
+                              <img alt="Android License Error" src="images/android_license_error.jpg" width="100%">
+                              <br><br>
+                              <div style="background-color: #ffebee; border-left: 5px solid #f44336; padding: 10px;">
+                                  <strong>Terminal Message:</strong> <br>
+                                  <code>* What went wrong: <br>
+                                      Your license key has not been registered yet. Please go to Web Settings and register your license key.</code><br>
+                                  <a href = "https://mojoomlasoftware.github.io/garage-master-flutter-documentation">https://mojoomlasoftware.github.io/garage-master-flutter-documentation</a>
+                              </div>
+                          </li>
+                          <br><br>
+
+                          <li>
+                              <h4><strong>1.2) Xcode / Terminal (iOS Build)</strong></h4>
+                              <p>For iOS users, if you run the app on a Simulator or Physical Device without a registered license, the <b>Xcode Debug Console</b> will display the validation failure as shown below:</p>
+                              <img alt="iOS License Error" src="images/ios_license_error.png" width="100%">
+                              <br><br>
+                              <div style="background-color: #ffebee; border-left: 5px solid #f44336; padding: 10px;">
+                                  <strong>Xcode Console:</strong> <br>
+                                  <code>Your license key has not been registered yet. Please go to Web Settings and register your license key.</code> <br>
+                                  <code>https://mojoomlasoftware.github.io/garage-master-flutter-documentation</code>
+                              </div>
+                          </li>
+                      </ol>
+
+                      <br>
+                      <div style="padding: 15px; background-color: #e3f2fd; border: 1px solid #2196f3;">
+                          <strong>How to fix:</strong> After registering your license in WordPress, go back to your IDE terminal and run:
+                          <br><code>flutter clean</code>
+                          <br><code>flutter pub get</code>
+                          <br><code>flutter run</code>
+                      </div>
+                  </section>
+                   <br>
+                   <section id="resolution_steps">
+                       <h4><strong>2) How to Resolve "License Not Registered" Error</strong></h4>
+                       <p>If you see the error messages in Android Studio or Xcode as shown above, please follow these exact steps to register your key and enable your build:</p>
+
+                       <div style="background-color: #f9f9f9; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                           <ol>
+                               <li style="margin-bottom: 15px;">
+                                   <strong>Step 1:</strong> Go to <strong><a href="#license_settings" style="color: #007bff; text-decoration: underline;">Section I: License Registration Settings</a></strong>
+                                   and follow the detailed guide to obtain and verify your key.
+                               </li>
+                               <li style="margin-bottom: 10px;">
+                                   <strong>Step 2:</strong> Ensure you have clicked <strong>Submit</strong> in your WordPress backend (Mobile App Settings tab) and received the "Verification completed successfully" confirmation.
+                               </li>
+                               <li style="margin-bottom: 10px;">
+                                   <strong>Step 3:</strong> Return to your IDE (Android Studio or Xcode).
+                               </li>
+                               <li style="margin-bottom: 10px;">
+                                   <strong>Step 4:</strong> It is important to clear the previous build cache. Run this command in your terminal:
+                                   <br><code style="background: #eee; padding: 2px 5px; border-radius: 3px;">flutter clean</code> And <code style="background: #eee; padding: 2px 5px; border-radius: 3px;">flutter pub get</code>
+                               </li>
+                               <li style="margin-bottom: 10px;">
+                                   <strong>Step 5:</strong> Re-run your project:
+                                   <br><code style="background: #eee; padding: 2px 5px; border-radius: 3px;">flutter run</code>
+                               </li>
+                           </ol>
+                       </div>
+
+                       <p style="margin-top: 15px;">
+                           <i class="fa fa-info-circle"></i> <strong>Note:</strong> The app requires an active internet connection during the first launch to validate the license with your WordPress server.
+                       </p>
+                   </section>
 				  <section id="license_settings">
-				  <h3><strong>H) <u>License Registration Settings</u></strong></h3>
+				  <h3><strong>I) <u>License Registration Settings</u></strong></h3>
                     <br>
-					<h4><strong>1)How to get License Key ?<strong></h4>
+					<h4><strong>1)How to get License Key ?</strong></h4>
 					<br>
 					  <ol style="list-style-type: none;">
 						 <li> <strong> 1.1)Please Check the order invoice in the email</strong></li>
@@ -269,30 +341,48 @@
 							</ul></li>
 					  </ol>
 					<br><br>
-					<h4><strong>2)Verify your purchase detaiils<strong></h4>
-					<br>
-					<p>Please fill in all the required fields. You can access the Mobile app after successful registration of your license key. You can use a single licence key for only a single domain.</p>
-					<br>  
-					<img alt="" src="images/register_screen_framed.png" height = "550" width = "300">
-					<li><strong>Domain</strong>: This is your domain name. You not need ot enter it. System autmetically take it.</li>
-					<li><strong>Email</strong>:Enter your Email.</li>
-					<li><strong>licence Key</strong>:Enter licence key of the Garage management App.</li>
-					<br>
-					<p><strong>if your licence Key is correct.then it will show this message</strong></p>
-					<li>License registration completed successfully</li>
-					<img alt="" src="images/register_success_framed.png" height = "550" width = "300">
-					<p><strong>if your licence Key is incorrect.then it will show this message</strong></p>
-					<li>Please provide the correct License key.</li>
-					<img alt="" src="images/invaild_key_framed.png" height = "550" width = "300">
-					<p><strong>if your licence Key is aleady reigstered.then it will show this message</strong></p>
-					<li>This License key is already registered. please contact us at <Strong>sales@mojoomla.com</Strong></li>
-					<img alt="" src="images/already_active_framed.png" height = "550" width = "300">
-					<p><strong>if any other issue raise then it will show this message</strong></p>
-					<li>There seems to be some problem please try after sometime or contact us on <Strong>sales@mojoomla.com</Strong></li>
-					<img alt="" src="images/other_framed.png" height = "550" width = "300">
+                      <h4><strong>2)Verify your purchase details</strong></h4>
+                      <br>
+                      <li>If you want to register the license,visit the Garage Master Web Site
+                          and log in as an admin.
+                      </li>
+                      <li>Go to Settings >> General Settings and click on the Mobile Settings tab.</li>
+                      <li>In the License Verification section, fill in the required details, including the License Key and Email.
+                          After entering the details, click on Submit.</li>
+                      <br>
+                      <img alt="" src="images/res_framed.png" width="100%">
+                      <br><br>
+
+                      <li>Once successful, a confirmation message will be displayed:
+                          "Mobile App License Verification completed successfully."</li>
+                      <br>
+                      <img alt="" src="images/success1.png" width="100%">
+                      <br><br>
+
+                      <!--					<h4><strong>2)Verify your purchase detaiils<strong></h4>-->
+<!--					<br>-->
+<!--					<p>Please fill in all the required fields. You can access the Mobile app after successful registration of your license key. You can use a single licence key for only a single domain.</p>-->
+<!--					<br>  -->
+<!--					<img alt="" src="images/register_screen_framed.png" height = "550" width = "300">-->
+<!--					<li><strong>Domain</strong>: This is your domain name. You not need ot enter it. System autmetically take it.</li>-->
+<!--					<li><strong>Email</strong>:Enter your Email.</li>-->
+<!--					<li><strong>licence Key</strong>:Enter licence key of the Garage management App.</li>-->
+<!--					<br>-->
+<!--					<p><strong>if your licence Key is correct.then it will show this message</strong></p>-->
+<!--					<li>License registration completed successfully</li>-->
+<!--					<img alt="" src="images/register_success_framed.png" height = "550" width = "300">-->
+<!--					<p><strong>if your licence Key is incorrect.then it will show this message</strong></p>-->
+<!--					<li>Please provide the correct License key.</li>-->
+<!--					<img alt="" src="images/invaild_key_framed.png" height = "550" width = "300">-->
+<!--					<p><strong>if your licence Key is aleady reigstered.then it will show this message</strong></p>-->
+<!--					<li>This License key is already registered. please contact us at <Strong>sales@mojoomla.com</Strong></li>-->
+<!--					<img alt="" src="images/already_active_framed.png" height = "550" width = "300">-->
+<!--					<p><strong>if any other issue raise then it will show this message</strong></p>-->
+<!--					<li>There seems to be some problem please try after sometime or contact us on <Strong>sales@mojoomla.com</Strong></li>-->
+<!--					<img alt="" src="images/other_framed.png" height = "550" width = "300">-->
 				  </section>
                   <section id="sign-your-release-build">
-                     <h3><strong>I).<u>Sign your release build</u></strong></h3>
+                     <h3><strong>J).<u>Sign your release build</u></strong></h3>
                      <br>
                      <p>To sign a release build for Garage Master App, you can follow these steps:
                         <br>
@@ -324,7 +414,7 @@
                      </p>
                   </section>
                   <section id="garage-app-pages">
-                     <h3><strong>J).<u>Garage Master App Overview</u></strong></h3>
+                     <h3><strong>K).<u>Garage Master App Overview</u></strong></h3>
                      <br>
                      <section id="fronted-login">
                         <h3><strong><u>Login Screen:</u></strong></h3>
